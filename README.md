@@ -1,66 +1,78 @@
 # Movie Browser
 
-A React Native mobile app for discovering movies. Browse trending films, search any title, view full details with cast, and save your favourites — all with a clean dark UI.
+A React Native mobile app for discovering movies. Browse trending films, filter by genre, search any title, watch trailers, and save favourites — all with a clean dark UI.
 
 ![Movie Browser Screenshot](screenshot.png)
 
 ## Features
 
-- **Home** — Trending this week (horizontal banner) + Popular movies (2-column grid)
-- **Search** — Live search with 500ms debounce, clear button
-- **Movie Detail** — Backdrop image, poster, rating ⭐, genres, overview, budget/box office, full cast row, similar movies
-- **Favourites** — Save/unsave any movie with the ❤️ button, persisted locally with AsyncStorage
-- **Tab navigation** — 🎬 Home · 🔍 Search · ❤️ Favourites
+### Home
+- Trending this week (horizontal banner cards)
+- Popular movies in a 2-column poster grid
+- Genre filter chips (Action, Comedy, Horror, etc.)
+- Sort by 🔥 Popular · ⭐ Top Rated · 🆕 New Releases
+- Infinite scroll with automatic pagination
+- Skeleton loading animations while fetching
 
-## Setup
+### Search
+- Live search with 500ms debounce
+- Persistent search history — tap to re-search, swipe to remove
+- Clear all history button
 
-### 1. Get a free TMDB API key
-1. Go to [themoviedb.org](https://www.themoviedb.org) and create a free account
-2. Settings → API → Request an API Key → Developer
-3. Copy your **API Key (v3 auth)**
+### Movie Detail
+- Backdrop image with gradient overlay
+- Poster, rating ⭐, genres, overview, runtime, release year
+- Budget and box office stats
+- Full cast row with profile photos
+- Similar movies row
+- ▶ Watch Trailer — opens official YouTube trailer
+- ↗ Share — native share sheet with title, rating, and TMDB link
 
-### 2. Add the key
-Open `src/api.js` and replace `YOUR_TMDB_API_KEY` on line 4:
-```js
-const API_KEY = 'paste_your_key_here';
-```
+### Favourites
+- Heart ❤️ any movie to save it
+- Persisted locally with AsyncStorage
+- Updates instantly when you unfavourite from the detail screen
 
-### 3. Install and run
+## How to Run
+
 ```bash
-# Install dependencies
+git clone https://github.com/LonithaPerera/movie-browser
+cd movie-browser
 npm install
-
-# Start Expo
 npx expo start
 ```
 
-Then scan the QR code with **Expo Go** (free app on iOS / Android).
+Scan the QR code with **Expo Go** (free on iOS / Android).
+
+> The TMDB API key is already configured in `src/api.js`.
 
 ## Tech Stack
 
 - **React Native** — cross-platform mobile framework
-- **Expo** — build toolchain and managed workflow
+- **Expo SDK 54** — build toolchain and managed workflow
 - **React Navigation** — bottom tab + native stack navigation
-- **AsyncStorage** — local persistence for favourites
-- **Expo Linear Gradient** — gradient overlays on cards
-- **TMDB API** — free movie database API
+- **AsyncStorage** — local persistence for favourites and search history
+- **Expo Linear Gradient** — gradient overlays
+- **TMDB API** — free movie database ([themoviedb.org](https://www.themoviedb.org))
 
 ## Project Structure
 
 ```
 movie-browser/
-├── App.js                  # Navigation setup (tabs + stacks)
+├── App.js                      # Navigation setup
 ├── src/
-│   ├── api.js              # TMDB API calls
-│   ├── storage.js          # AsyncStorage favourites helper
-│   ├── theme.js            # Shared colors
+│   ├── api.js                  # All TMDB API calls
+│   ├── storage.js              # Favourites + search history
+│   ├── theme.js                # Shared colors
+│   ├── components/
+│   │   └── Skeleton.js         # Loading skeleton animations
 │   └── screens/
-│       ├── HomeScreen.js   # Trending + Popular grid
-│       ├── SearchScreen.js # Search with debounce
-│       ├── DetailScreen.js # Full movie details
-│       └── FavoritesScreen.js
+│       ├── HomeScreen.js       # Trending + genre filter + infinite scroll
+│       ├── SearchScreen.js     # Search + history
+│       ├── DetailScreen.js     # Full movie details + trailer + share
+│       └── FavoritesScreen.js  # Saved movies
 ```
 
 ## Topics
 
-`react-native` `expo` `mobile-app` `tmdb-api` `javascript` `movie-app` `react-navigation`
+`react-native` `expo` `mobile-app` `tmdb-api` `javascript` `movie-app` `react-navigation` `android` `ios`
